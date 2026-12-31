@@ -38,22 +38,20 @@ hex_ros_robot_chassis/
 │   ├── ros1/
 │   │   ├── trigger_a3_lr1_params.yaml   #   A3 LR1 ROS 1 参数
 │   │   ├── trigger_a3_h1_params.yaml    #   A3 H1 ROS 1 参数
-│   │   ├── maver_params.yaml            #   Maver ROS 1 参数
-│   │   └── display_maver_x4.rviz        #   Maver ROS 1 rviz 配置
+│   │   └── maver_params.yaml            #   Maver ROS 1 参数
 │   └── ros2/
 │       ├── trigger_a3_lr1_params.yaml   #   A3 LR1 ROS 2 参数
 │       ├── trigger_a3_h1_params.yaml    #   A3 H1 ROS 2 参数
-│       ├── maver_params.yaml            #   Maver ROS 2 参数
-│       └── display_maver_x4.rviz        #   Maver ROS 2 rviz 配置
+│       └── maver_params.yaml            #   Maver ROS 2 参数
 ├── launch/                              # 启动文件
 │   ├── ros1/
 │   │   ├── trigger_a3_lr1.launch        #   A3 LR1 ROS 1 启动
-│   │   ├── trigger_a3_h1.launch         #   A3 H1 ROS 1 启动（含 rviz，供 demo include）
-│   │   └── maver.launch                 #   Maver ROS 1 启动（含 rviz）
+│   │   ├── trigger_a3_h1.launch         #   A3 H1 ROS 1 启动
+│   │   └── maver.launch                 #   Maver ROS 1 启动
 │   └── ros2/
 │       ├── trigger_a3_lr1.launch.py     #   A3 LR1 ROS 2 启动
-│       ├── trigger_a3_h1.launch.py      #   A3 H1 ROS 2 启动（含 rviz，供 demo include）
-│       └── maver.launch.py              #   Maver ROS 2 启动（含 rviz）
+│       ├── trigger_a3_h1.launch.py      #   A3 H1 ROS 2 启动
+│       └── maver.launch.py              #   Maver ROS 2 启动
 ├── hex_ros_robot_chassis/               # 核心代码
 │   ├── robot_trigger_a3_lr1.py          #   A3 LR1 主节点（控制循环 + ROS 接口）
 │   ├── robot_trigger_a3_h1.py           #   A3 H1 主节点（控制循环 + ROS 接口，MIT 阻抗）
@@ -126,7 +124,7 @@ hex_ros_robot_chassis/
 
 > 消息类型定义见 [hex_ros_msgs](https://github.com/hexfellow/hex_ros_msgs)
 
-> 默认提供ros时间；如果您需要硬件时间戳，可以通过`chs_state.jnt.header.stamp`获取
+> 默认 header 提供 ROS 时间；硬件时间戳在 `chs_state.jnt.header.stamp`。
 
 
 ---
@@ -200,8 +198,6 @@ hex_ros_robot_chassis/
 | `enable_kcp` | `true` | 是否启用 KCP 传输协议 |
 | `robot_type` | 30 | 机型：30=X4H1，31=L4H1 |
 
-> `rate_state`（状态发布频率）默认 500.0。注：ROS2 config `config/ros2/maver_params.yaml` 中该值为 1000.0，以 500.0 为准。
-
 ---
 
 ## 6. 依赖关系
@@ -209,10 +205,10 @@ hex_ros_robot_chassis/
 ### Python 包
 
 ```shell
-pip3 install 'hex-util-msg>=0.1.0a0'
-pip3 install 'hex-util-ros>=0.0.1a0'
-pip3 install 'hex-util-runtime>=0.0.0,<0.1.0'
-pip3 install 'hex-driver-robot>=0.1.0a4'
+pip3 install 'hex-util-msg>=0.1.0a4'
+pip3 install 'hex-util-ros>=0.0.1a6'
+pip3 install 'hex-util-runtime>=0.0.1a15'
+pip3 install 'hex-driver-robot>=0.1.1a4'
 ```
 
 ### ROS 包
@@ -309,7 +305,7 @@ ros2 launch hex_ros_robot_chassis maver.launch.py \
 
 
 `trigger_a3_h1.launch.py` / `maver.launch.py` 可选参数：
-- `rviz:=true/false`：是否启动 rviz 可视化（默认 `true`，A3 需要 `hex_ros_urdf_trigger_a`，Maver 需要 `hex_ros_urdf_maver_x4`）
+- `rviz:=true/false`：是否启动 rviz 可视化（默认 `false`；LR1、H1、Maver 都有该参数。A3 需要 `hex_ros_urdf_trigger_a`，Maver 需要 `hex_ros_urdf_maver_x4`）
 
 **Maver 机型选择：**
 

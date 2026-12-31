@@ -36,22 +36,20 @@ hex_ros_robot_chassis/
 │   ├── ros1/
 │   │   ├── trigger_a3_lr1_params.yaml   #   A3 LR1 ROS 1 params
 │   │   ├── trigger_a3_h1_params.yaml    #   A3 H1 ROS 1 params
-│   │   ├── maver_params.yaml            #   Maver ROS 1 params
-│   │   └── display_maver_x4.rviz        #   Maver X4 ROS 1 rviz config
+│   │   └── maver_params.yaml            #   Maver ROS 1 params
 │   └── ros2/
 │       ├── trigger_a3_lr1_params.yaml   #   A3 LR1 ROS 2 params
 │       ├── trigger_a3_h1_params.yaml    #   A3 H1 ROS 2 params
-│       ├── maver_params.yaml            #   Maver ROS 2 params
-│       └── display_maver_x4.rviz        #   Maver X4 ROS 2 rviz config
+│       └── maver_params.yaml            #   Maver ROS 2 params
 ├── launch/                              # Launch files
 │   ├── ros1/
 │   │   ├── trigger_a3_lr1.launch        #   A3 LR1 ROS 1 launch
-│   │   ├── trigger_a3_h1.launch         #   A3 H1 ROS 1 launch (with rviz, for demo include)
-│   │   └── maver.launch                 #   Maver ROS 1 launch (with rviz)
+│   │   ├── trigger_a3_h1.launch         #   A3 H1 ROS 1 launch
+│   │   └── maver.launch                 #   Maver ROS 1 launch
 │   └── ros2/
 │       ├── trigger_a3_lr1.launch.py     #   A3 LR1 ROS 2 launch
-│       ├── trigger_a3_h1.launch.py      #   A3 H1 ROS 2 launch (with rviz, for demo include)
-│       └── maver.launch.py              #   Maver ROS 2 launch (with rviz)
+│       ├── trigger_a3_h1.launch.py      #   A3 H1 ROS 2 launch
+│       └── maver.launch.py              #   Maver ROS 2 launch
 ├── hex_ros_robot_chassis/               # Core source
 │   ├── robot_trigger_a3_lr1.py          #   A3 LR1 main node (control loop + ROS interface)
 │   ├── robot_trigger_a3_h1.py           #   A3 H1 main node (control loop + ROS interface, MIT impedance)
@@ -124,7 +122,7 @@ hex_ros_robot_chassis/
 
 > Message type definitions: [hex_ros_msgs](https://github.com/hexfellow/hex_ros_msgs)
 
-> ROS timestamps are provided by default; for hardware timestamps, use `chs_state.jnt.header.stamp`.
+> The default header provides ROS time; the hardware timestamp is in `chs_state.jnt.header.stamp`.
 
 ---
 
@@ -197,8 +195,6 @@ The chassis supports two control modes, selected via `chs_ctrl.ctrl_mode`:
 | `enable_kcp` | `true` | Enable KCP transport protocol |
 | `robot_type` | 30 | Chassis model: 30=X4H1, 31=L4H1 |
 
-> `rate_state` (state publish rate) defaults to 500.0. Note: the value in the ROS 2 config `config/ros2/maver_params.yaml` is 1000.0; 500.0 is authoritative.
-
 ---
 
 ## 6. Dependencies
@@ -206,10 +202,10 @@ The chassis supports two control modes, selected via `chs_ctrl.ctrl_mode`:
 ### Python Packages
 
 ```shell
-pip3 install 'hex-util-msg>=0.1.0a0'
-pip3 install 'hex-util-ros>=0.0.1a0'
-pip3 install 'hex-util-runtime>=0.0.0,<0.1.0'
-pip3 install 'hex-driver-robot>=0.1.0a4'
+pip3 install 'hex-util-msg>=0.1.0a4'
+pip3 install 'hex-util-ros>=0.0.1a6'
+pip3 install 'hex-util-runtime>=0.0.1a15'
+pip3 install 'hex-driver-robot>=0.1.1a4'
 ```
 
 ### ROS Packages
@@ -305,7 +301,7 @@ ros2 launch hex_ros_robot_chassis maver.launch.py \
 ```
 
 Optional arguments for `trigger_a3_h1.launch.py` / `maver.launch.py`:
-- `rviz:=true/false`: whether to launch rviz visualization (default `true`; A3 requires `hex_ros_urdf_trigger_a`, Maver requires `hex_ros_urdf_maver_x4`)
+- `rviz:=true/false`: whether to launch rviz visualization (default `false`; LR1, H1, and Maver all accept it. A3 requires `hex_ros_urdf_trigger_a`, Maver requires `hex_ros_urdf_maver_x4`)
 
 **Selecting the Maver model:**
 
